@@ -2,6 +2,15 @@ package main
 
 import "testing"
 
+func TestSplitCommandEmptyTitle(t *testing.T) {
+	for _, line := range []string{"add", "add   "} {
+		command, argument, hasArgument := splitCommand(line)
+		if command != "add" || argument != "" || hasArgument {
+			t.Fatalf("input=%q got (%q, %q, %v)", line, command, argument, hasArgument)
+		}
+	}
+}
+
 func TestSplitCommand(t *testing.T) {
 	cases := []struct {
 		name, input, command, argument string
