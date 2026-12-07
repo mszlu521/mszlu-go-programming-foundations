@@ -175,17 +175,21 @@ func writeTaskHandoff(path string, tasks []task) error {
 	return nil
 }
 
+func splitCommand(line string) (command string, argument string, hasArgument bool) {
+	line = strings.TrimSpace(line)
+	command, argument, hasArgument = strings.Cut(line, " ")
+	return command, strings.TrimSpace(argument), hasArgument
+}
+
 func runCLI(input io.Reader, output, failures io.Writer) error {
 	list := newTaskList()
 	scanner := bufio.NewScanner(input)
 	scanner.Buffer(make([]byte, 256), 4096)
 	for scanner.Scan() {
-		line := strings.TrimSpace(scanner.Text())
-		if line == "" {
+		command, argument, hasArgument := splitCommand(scanner.Text())
+		if command == "" {
 			continue
 		}
-		command, argument, hasArgument := strings.Cut(line, " ")
-		argument = strings.TrimSpace(argument)
 		var err error
 		switch command {
 		case "add":

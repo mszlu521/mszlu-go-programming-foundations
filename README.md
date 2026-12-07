@@ -5,8 +5,7 @@
 ## 内容
 
 - `main.go`：任务 CLI，支持添加、列表、待办筛选、完成、恢复、JSON 快照导出和退出。
-- `main_test.go`、`reopen_test.go`、`stage0_handoff_test.go`：任务模型、输入输出故障、恢复及快照格式测试。
-- `basics/`：函数、参数、返回值和表驱动测试示例。
+- `main_test.go`、`split_command_test.go`、`reopen_test.go`、`stage0_handoff_test.go`：命令解析、任务模型、输入输出故障、恢复及快照格式测试。
 - `stage0-handoff.v1.json`：供快照测试读取的示例文件，不是你的运行数据。
 
 ## 检查
